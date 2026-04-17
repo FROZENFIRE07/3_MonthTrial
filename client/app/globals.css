@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --bg-primary: #F8F9FB;
+    --bg-secondary: #FFFFFF;
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --bg-glass-border: rgba(229, 231, 235, 0.8);
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --accent-primary: #B07050;
+    --accent-secondary: #F59E0B;
+    --accent-gradient: linear-gradient(135deg, #B07050 0%, #F59E0B 100%);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --border-color: #E5E7EB;
+  }
+
+  .dark {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1410;
+    --bg-glass: rgba(26, 20, 16, 0.8);
+    --bg-glass-border: rgba(217, 167, 132, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: #D0D0D0;
+    --accent-primary: #D9A784;
+    --accent-secondary: #C9915F;
+    --accent-gradient: linear-gradient(135deg, #D9A784 0%, #C9915F 100%);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --border-color: #503C32;
+  }
+
+  * {
+    border-color: var(--border-color);
+  }
+
+  body {
+    @apply antialiased;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--bg-glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    box-shadow: 0 12px 40px var(--shadow-color);
+    transform: translateY(-2px);
+  }
+
+  /* Premium Card */
+  .premium-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+  }
+
+  .dark .premium-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--bg-glass-border);
+  }
+
+  .premium-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient Button */
+  .btn-gradient {
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(176, 112, 80, 0.3);
+  }
+
+  .btn-gradient:active {
+    transform: translateY(0);
+  }
+
+  /* Input Styles */
+  .input-premium {
+    background: var(--bg-glass);
+    border: 1px solid var(--bg-glass-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    outline: none;
+  }
+
+  .input-premium:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(176, 112, 80, 0.1);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 4px;
+    opacity: 0.5;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    opacity: 0.8;
+  }
+
+  /* Animations */
+  .animate-in {
+    animation: fadeIn 0.3s ease-out, slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Stats Card Accent Colors */
+  .stat-accent-blue {
+    border-left: 4px solid #B07050;
+  }
+
+  .stat-accent-green {
+    border-left: 4px solid #10b981;
+  }
+
+  .stat-accent-yellow {
+    border-left: 4px solid #f59e0b;
+  }
+
+  .stat-accent-purple {
+    border-left: 4px solid #F0C8A0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
