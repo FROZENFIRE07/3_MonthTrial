@@ -26,11 +26,11 @@ export function ChartWrapper({
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
               {title}
             </h3>
             {subtitle && (
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
                 {subtitle}
               </p>
             )}

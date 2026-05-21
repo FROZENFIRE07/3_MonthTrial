@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, Bell } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
 import { ProfileMenu } from './ProfileMenu';
 
@@ -11,17 +11,24 @@ interface NavbarProps {
 
 export function Navbar({ onMenuClick, title }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between h-16 px-4 lg:px-6 bg-white/80 dark:bg-black/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-900">
+    <header
+      className="sticky top-0 z-30 flex items-center justify-between h-16 px-4 lg:px-6"
+      style={{
+        background: 'var(--bg-glass)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+      }}
+    >
       {/* Left */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <button
           onClick={onMenuClick}
-          className="lg:hidden p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
+          className="lg:hidden p-2 rounded-xl hover:bg-[#f2f4f4] dark:hover:bg-[#2a2a2c] transition-colors"
         >
           <Menu className="w-5 h-5" />
         </button>
         {title && (
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+          <h1 className="text-xl font-semibold" style={{ color: 'var(--text-primary)' }}>
             {title}
           </h1>
         )}
@@ -29,11 +36,6 @@ export function Navbar({ onMenuClick, title }: NavbarProps) {
 
       {/* Right */}
       <div className="flex items-center gap-2">
-        {/* Notifications */}
-        <button className="relative p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors">
-          <Bell className="w-5 h-5 text-gray-600 dark:text-gray-400" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
-        </button>
 
         {/* Theme Toggle */}
         <ThemeToggle />
@@ -44,3 +46,4 @@ export function Navbar({ onMenuClick, title }: NavbarProps) {
     </header>
   );
 }
+

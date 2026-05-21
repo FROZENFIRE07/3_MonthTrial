@@ -41,8 +41,8 @@ export default function StudentAttendance() {
     queryFn: () => api.getMyPerformance(),
   });
 
-  const attendance = attendanceData?.data || [];
-  const stats = performanceData?.data?.attendance || { total: 0, present: 0, percentage: 0 };
+  const attendance = (attendanceData as any)?.data || [];
+  const stats = (performanceData as any)?.data?.attendance || { total: 0, present: 0, percentage: 0 };
 
   // Create attendance map for calendar
   const attendanceMap: Record<string, 'present' | 'absent'> = {};
@@ -76,7 +76,8 @@ export default function StudentAttendance() {
   };
 
   const days = generateCalendarDays();
-  const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const weekDays = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const weekDaysFull = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
   const navigateMonth = (direction: number) => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + direction, 1));
@@ -105,57 +106,108 @@ export default function StudentAttendance() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="w-full overflow-hidden">
       {/* Page Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+      <div className="mb-5">
+        <h1
+          className="text-xl sm:text-2xl font-bold tracking-tight"
+          style={{ color: 'var(--text-primary)' }}
+        >
           Attendance
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1">
+        <p
+          className="text-xs sm:text-sm mt-0.5"
+          style={{ color: 'var(--text-secondary)' }}
+        >
           Your attendance record
         </p>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-3 gap-3">
-        <Card className="p-4 text-center">
-          <p className="text-2xl font-bold text-gray-900 dark:text-white">
+      {/* Stats — 3 compact cards */}
+      <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="premium-card p-3 sm:p-4 text-center overflow-hidden"
+        >
+          <p
+            className="text-xl sm:text-2xl font-bold"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {stats.percentage}%
           </p>
-          <p className="text-xs text-gray-500">Overall</p>
-        </Card>
-        <Card className="p-4 text-center">
-          <p className="text-2xl font-bold text-green-500">{stats.present}</p>
-          <p className="text-xs text-gray-500">Present</p>
-        </Card>
-        <Card className="p-4 text-center">
-          <p className="text-2xl font-bold text-red-500">
+          <p
+            className="text-[10px] sm:text-xs mt-0.5 font-medium"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Overall
+          </p>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.08 }}
+          className="premium-card p-3 sm:p-4 text-center overflow-hidden"
+        >
+          <p className="text-xl sm:text-2xl font-bold text-emerald-500">
+            {stats.present}
+          </p>
+          <p
+            className="text-[10px] sm:text-xs mt-0.5 font-medium"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Present
+          </p>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.16 }}
+          className="premium-card p-3 sm:p-4 text-center overflow-hidden"
+        >
+          <p className="text-xl sm:text-2xl font-bold text-red-500">
             {stats.total - stats.present}
           </p>
-          <p className="text-xs text-gray-500">Absent</p>
-        </Card>
+          <p
+            className="text-[10px] sm:text-xs mt-0.5 font-medium"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            Absent
+          </p>
+        </motion.div>
       </div>
 
-      {/* Status Badge */}
+      {/* Attendance Warning */}
       {stats.percentage < 75 && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-          <p className="text-sm text-red-600 dark:text-red-400">
+        <div
+          className="p-3 sm:p-4 rounded-xl mb-5 border overflow-hidden"
+          style={{
+            background: 'rgba(239, 68, 68, 0.04)',
+            borderColor: 'rgba(239, 68, 68, 0.2)',
+          }}
+        >
+          <p className="text-xs sm:text-sm text-red-600 dark:text-red-400">
             Your attendance is below 75%. Please improve to avoid defaulter status.
           </p>
         </div>
       )}
 
       {/* Calendar */}
-      <Card>
+      <Card padding="sm" className="overflow-hidden">
         {/* Month Navigator */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3 px-1">
           <button
             onClick={() => navigateMonth(-1)}
-            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-900"
+            className="p-1.5 sm:p-2 rounded-lg transition-colors"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h3
+            className="text-sm sm:text-lg font-semibold"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {currentMonth.toLocaleDateString('en-US', {
               month: 'long',
               year: 'numeric',
@@ -163,26 +215,29 @@ export default function StudentAttendance() {
           </h3>
           <button
             onClick={() => navigateMonth(1)}
-            className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-900"
+            className="p-1.5 sm:p-2 rounded-lg transition-colors"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
         {/* Week Days */}
-        <div className="grid grid-cols-7 gap-1 mb-2">
-          {weekDays.map((day) => (
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1 mb-1">
+          {weekDays.map((day, i) => (
             <div
-              key={day}
-              className="text-center text-xs font-medium text-gray-400 py-2"
+              key={`${day}-${i}`}
+              className="text-center text-[10px] sm:text-xs font-medium py-1.5"
+              style={{ color: 'var(--text-muted)' }}
             >
-              {day}
+              <span className="sm:hidden">{day}</span>
+              <span className="hidden sm:inline">{weekDaysFull[i]}</span>
             </div>
           ))}
         </div>
 
         {/* Days Grid */}
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1">
           {days.map((day, index) => {
             if (day === null) {
               return <div key={`empty-${index}`} />;
@@ -196,21 +251,24 @@ export default function StudentAttendance() {
                 key={day}
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: index * 0.01 }}
+                transition={{ delay: index * 0.008 }}
                 className={cn(
-                  'aspect-square flex items-center justify-center rounded-lg text-sm font-medium relative',
-                  isToday(day) && 'ring-2 ring-amber-700',
+                  'aspect-square flex items-center justify-center rounded-lg text-xs sm:text-sm font-medium relative',
+                  isToday(day) && 'ring-2 ring-[#0056D2]',
                   status === 'present' && 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
                   status === 'absent' && 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
-                  !status && 'text-gray-600 dark:text-gray-400'
+                  !status && 'dark:text-gray-400'
                 )}
+                style={{
+                  color: !status ? 'var(--text-secondary)' : undefined,
+                }}
               >
                 {day}
                 {status === 'present' && (
-                  <CheckCircle2 className="w-3 h-3 absolute bottom-1 right-1 text-green-500" />
+                  <CheckCircle2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 absolute bottom-0.5 right-0.5 text-green-500" />
                 )}
                 {status === 'absent' && (
-                  <XCircle className="w-3 h-3 absolute bottom-1 right-1 text-red-500" />
+                  <XCircle className="w-2.5 h-2.5 sm:w-3 sm:h-3 absolute bottom-0.5 right-0.5 text-red-500" />
                 )}
               </motion.div>
             );
@@ -218,14 +276,17 @@ export default function StudentAttendance() {
         </div>
 
         {/* Legend */}
-        <div className="flex items-center justify-center gap-6 mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-green-100 dark:bg-green-900/30" />
-            <span className="text-sm text-gray-500">Present</span>
+        <div
+          className="flex items-center justify-center gap-4 sm:gap-6 mt-3 pt-3"
+          style={{ borderTop: '1px solid var(--border-color)' }}
+        >
+          <div className="flex items-center gap-1.5">
+            <div className="w-3 h-3 sm:w-4 sm:h-4 rounded bg-green-100 dark:bg-green-900/30" />
+            <span className="text-[10px] sm:text-sm" style={{ color: 'var(--text-muted)' }}>Present</span>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="w-4 h-4 rounded bg-red-100 dark:bg-red-900/30" />
-            <span className="text-sm text-gray-500">Absent</span>
+          <div className="flex items-center gap-1.5">
+            <div className="w-3 h-3 sm:w-4 sm:h-4 rounded bg-red-100 dark:bg-red-900/30" />
+            <span className="text-[10px] sm:text-sm" style={{ color: 'var(--text-muted)' }}>Absent</span>
           </div>
         </div>
       </Card>

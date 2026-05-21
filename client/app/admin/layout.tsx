@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { Navbar, Sidebar } from '@/components/layout';
 import { LoadingScreen } from '@/components/shared';
 import { useAuth } from '@/hooks';
+import { useAuthStore } from '@/hooks/useAuth';
 
 export default function AdminLayout({
   children,
@@ -13,37 +14,45 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const { user, isLoading, isAuthenticated, checkAuth } = useAuth();
+  const { user, isLoading, isAuthenticated, checkAuth, demoLogin } = useAuth();
   const router = useRouter();
 
+  // Check auth on mount — auto demo login if not authenticated
   useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
-
-  useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        router.push('/login');
-      } else if (user?.role !== 'admin') {
-        router.push('/student/dashboard');
+    const init = async () => {
+      await checkAuth();
+      const state = useAuthStore.getState();
+      if (!state.isAuthenticated) {
+        demoLogin('admin');
       }
-    }
-  }, [isLoading, isAuthenticated, user, router]);
+    };
+    init();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (isLoading) {
     return <LoadingScreen message="Loading CoachPro..." />;
   }
 
-  if (!isAuthenticated || user?.role !== 'admin') {
+  // Auto demo login if not authenticated (no redirect to login)
+  if (!isAuthenticated) {
+    demoLogin('admin');
+    return <LoadingScreen message="Loading CoachPro..." />;
+  }
+
+  if (user?.role !== 'admin') {
+    router.push('/student/dashboard');
     return null;
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-black">
+    <div className="min-h-screen" style={{ background: 'var(--bg-primary)' }}>
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="lg:pl-64">
-        <Navbar onMenuClick={() => setSidebarOpen(true)} />
+        <Navbar
+          onMenuClick={() => setSidebarOpen(true)}
+        />
 
         <main className="p-4 lg:p-6">
           <motion.div
@@ -58,3 +67,4 @@ export default function AdminLayout({
     </div>
   );
 }
+

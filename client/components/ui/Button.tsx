@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-gradient-to-r from-amber-700 to-orange-500 text-white hover:shadow-lg hover:shadow-amber-700/30 hover:-translate-y-0.5 active:translate-y-0',
+          'bg-gradient-to-r from-[#0040a1] to-[#0056d2] text-white hover:shadow-lg hover:shadow-[#0056d2]/30 hover:-translate-y-0.5 active:translate-y-0 focus:ring-[#0056d2]/50',
         secondary:
-          'bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-amber-950 dark:text-yellow-50 dark:hover:bg-orange-900',
+          'bg-[#f3f3f3] text-[#1a1c1c] hover:bg-[#e8e8e8] dark:bg-[#2a2a2c] dark:text-[#e5e1e4] dark:hover:bg-[#353437]',
         outline:
-          'border-2 border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white dark:border-amber-600 dark:text-amber-600',
+          'border-2 border-[#0056d2] text-[#0056d2] hover:bg-[#0056d2] hover:text-white dark:border-[#b2c5ff] dark:text-[#b2c5ff] dark:hover:bg-[#b2c5ff] dark:hover:text-[#131315]',
         ghost:
-          'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-orange-900',
+          'text-[#424654] hover:bg-[#f3f3f3] dark:text-[#a0a0a5] dark:hover:bg-[#2a2a2c]',
         danger:
           'bg-red-500 text-white hover:bg-red-600 hover:shadow-lg hover:shadow-red-500/30',
         success:

@@ -38,7 +38,7 @@ export function Toggle({
             sizes[size].toggle,
             'rounded-full transition-all duration-300',
             'bg-gray-200 dark:bg-gray-700',
-            'peer-checked:bg-gradient-to-r peer-checked:from-amber-700 peer-checked:to-orange-500',
+            'peer-checked:bg-gradient-to-r peer-checked:from-[#0040a1] peer-checked:to-[#0056d2]',
             'peer-disabled:opacity-50 peer-disabled:cursor-not-allowed'
           )}
         />

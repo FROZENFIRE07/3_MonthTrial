@@ -18,29 +18,34 @@ interface StatsCardProps {
 
 const accentColors = {
   blue: {
-    bg: 'bg-amber-50 dark:bg-amber-900/20',
-    icon: 'text-amber-700',
-    border: 'border-l-amber-700',
+    bg: 'bg-[#0056d2]/8 dark:bg-[#b2c5ff]/10',
+    icon: 'text-[#0056d2] dark:text-[#b2c5ff]',
+    border: 'border-l-[#0056d2]',
+    stripe: '#0056d2',
   },
   green: {
-    bg: 'bg-emerald-50 dark:bg-emerald-900/20',
-    icon: 'text-emerald-500',
+    bg: 'bg-emerald-50 dark:bg-emerald-900/15',
+    icon: 'text-emerald-600 dark:text-emerald-400',
     border: 'border-l-emerald-500',
+    stripe: '#10b981',
   },
   yellow: {
-    bg: 'bg-amber-50 dark:bg-amber-900/20',
-    icon: 'text-amber-500',
+    bg: 'bg-amber-50 dark:bg-amber-900/15',
+    icon: 'text-amber-600 dark:text-amber-400',
     border: 'border-l-amber-500',
+    stripe: '#f59e0b',
   },
   purple: {
-    bg: 'bg-orange-50 dark:bg-orange-900/20',
-    icon: 'text-orange-500',
-    border: 'border-l-orange-500',
+    bg: 'bg-[#822800]/8 dark:bg-[#ffb59b]/10',
+    icon: 'text-[#822800] dark:text-[#ffb59b]',
+    border: 'border-l-[#822800]',
+    stripe: '#822800',
   },
   red: {
-    bg: 'bg-red-50 dark:bg-red-900/20',
+    bg: 'bg-red-50 dark:bg-red-900/15',
     icon: 'text-red-500',
     border: 'border-l-red-500',
+    stripe: '#ef4444',
   },
 };
 
@@ -66,20 +71,18 @@ export function StatsCard({
     >
       <div className="flex items-start justify-between">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
+          <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
             {title}
           </p>
           <div className="flex items-baseline gap-2">
-            <h3 className="text-3xl font-bold text-gray-900 dark:text-white">
+            <h3 className="text-3xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
               {value}
             </h3>
             {trend && (
               <span
                 className={cn(
                   'text-sm font-medium',
-                  trend.isPositive
-                    ? 'text-emerald-500'
-                    : 'text-red-500'
+                  trend.isPositive ? 'text-emerald-500' : 'text-red-500'
                 )}
               >
                 {trend.isPositive ? '+' : ''}{trend.value}%
@@ -87,7 +90,7 @@ export function StatsCard({
             )}
           </div>
           {subtitle && (
-            <p className="text-xs text-gray-400 dark:text-gray-500">
+            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
               {subtitle}
             </p>
           )}

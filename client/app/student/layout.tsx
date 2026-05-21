@@ -9,12 +9,11 @@ import {
   TrendingUp,
   CalendarCheck,
   Bell,
-  Menu,
-  X,
 } from 'lucide-react';
 import { LoadingScreen } from '@/components/shared';
 import { ThemeToggle, ProfileMenu } from '@/components/layout';
 import { useAuth } from '@/hooks';
+import { useAuthStore } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 import { APP_NAME } from '@/lib/constants';
 
@@ -30,43 +29,51 @@ export default function StudentLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const { user, isLoading, isAuthenticated, checkAuth } = useAuth();
+  const { user, isLoading, isAuthenticated, checkAuth, demoLogin } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
-
-  useEffect(() => {
-    if (!isLoading) {
-      if (!isAuthenticated) {
-        router.push('/login');
-      } else if (user?.role !== 'student') {
-        router.push('/admin/dashboard');
+    const init = async () => {
+      await checkAuth();
+      const state = useAuthStore.getState();
+      if (!state.isAuthenticated) {
+        demoLogin('student');
       }
-    }
-  }, [isLoading, isAuthenticated, user, router]);
+    };
+    init();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (isLoading) {
     return <LoadingScreen message="Loading..." />;
   }
 
-  if (!isAuthenticated || user?.role !== 'student') {
+  // Auto demo login if not authenticated
+  if (!isAuthenticated) {
+    demoLogin('student');
+    return <LoadingScreen message="Loading..." />;
+  }
+
+  if (user?.role !== 'student') {
+    router.push('/admin/dashboard');
     return null;
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-black">
+    <div className="min-h-screen" style={{ background: 'var(--bg-primary)' }}>
       {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-white/90 dark:bg-black/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+      <header
+        className="sticky top-0 z-30"
+        style={{
+          background: 'var(--bg-glass)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+        }}
+      >
         <div className="flex items-center justify-between h-16 px-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-700 to-orange-500 flex items-center justify-center">
-              <span className="text-white font-bold text-sm">CP</span>
-            </div>
-            <span className="font-bold text-lg gradient-text hidden sm:block">
+            <span className="font-bold text-lg gradient-text tracking-tight">
               {APP_NAME}
             </span>
           </div>
@@ -90,7 +97,14 @@ export default function StudentLayout({
       </main>
 
       {/* Bottom Navigation (Mobile) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 safe-area-inset-bottom">
+      <nav
+        className="fixed bottom-0 left-0 right-0 z-30 safe-area-inset-bottom"
+        style={{
+          background: 'var(--bg-glass)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+        }}
+      >
         <div className="flex items-center justify-around h-16">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
@@ -102,14 +116,14 @@ export default function StudentLayout({
                 className={cn(
                   'flex flex-col items-center gap-1 px-3 py-2 rounded-xl transition-colors',
                   isActive
-                    ? 'text-amber-700 dark:text-amber-600'
+                    ? 'text-[#0056d2] dark:text-[#b2c5ff]'
                     : 'text-gray-500 dark:text-gray-400'
                 )}
               >
                 <div
                   className={cn(
                     'p-2 rounded-xl transition-colors',
-                    isActive && 'bg-amber-100 dark:bg-amber-900/30'
+                    isActive && 'bg-[#0056d2]/8 dark:bg-[#b2c5ff]/10'
                   )}
                 >
                   <Icon className="w-5 h-5" />
@@ -123,3 +137,4 @@ export default function StudentLayout({
     </div>
   );
 }
+

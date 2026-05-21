@@ -7,14 +7,12 @@ import { cn } from '@/lib/utils';
 const cardVariants = cva('rounded-2xl transition-all duration-300', {
   variants: {
     variant: {
-      default:
-        'bg-white dark:bg-black shadow-card hover:shadow-card-hover dark:shadow-none dark:border dark:border-amber-800',
-      glass:
-        'glass-card',
+      default: 'premium-card',
+      glass: 'glass-card',
       gradient:
-        'bg-gradient-to-br from-amber-700 to-orange-500 text-white',
+        'bg-gradient-to-br from-[#0040a1] to-[#0056d2] text-white',
       outline:
-        'border-2 border-gray-200 dark:border-amber-800 bg-transparent',
+        'border bg-transparent',
     },
     padding: {
       none: '',
@@ -69,6 +67,7 @@ const CardTitle = forwardRef<
       'text-xl font-semibold leading-none tracking-tight',
       className
     )}
+    style={{ color: 'var(--text-primary)' }}
     {...props}
   />
 ));
@@ -81,7 +80,8 @@ const CardDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn('text-sm text-gray-500 dark:text-gray-400', className)}
+    className={cn('text-sm', className)}
+    style={{ color: 'var(--text-muted)' }}
     {...props}
   />
 ));

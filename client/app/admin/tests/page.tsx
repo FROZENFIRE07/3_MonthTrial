@@ -41,8 +41,8 @@ export default function TestsPage() {
     queryFn: () => api.getBatches('active'),
   });
 
-  const tests: Test[] = testsData?.data || [];
-  const batches: Batch[] = batchesData?.data || [];
+  const tests: Test[] = (testsData as any)?.data || [];
+  const batches: Batch[] = (batchesData as any)?.data || [];
 
   const batchOptions = [
     { value: '', label: 'All Batches' },
@@ -101,7 +101,7 @@ export default function TestsPage() {
       render: (test: Test) => (
         <div className="flex items-center gap-2">
           <Button
-            variant="ghost"
+            variant="primary"
             size="sm"
             onClick={() => handleEnterMarks(test)}
           >
@@ -109,7 +109,7 @@ export default function TestsPage() {
             Enter Marks
           </Button>
           <Button
-            variant="ghost"
+            variant="outline"
             size="sm"
             onClick={() => handleViewResults(test)}
           >
@@ -281,7 +281,8 @@ function CreateTestModal({
             type="date"
             value={formData.date}
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-black border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-amber-700"
+            className="w-full px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0056D2]/30"
+            style={{ background: 'var(--bg-section)', color: 'var(--text-primary)', border: '1px solid var(--border-color)' }}
             required
           />
         </div>
@@ -331,9 +332,9 @@ function EnterMarksModal({
 
   // Initialize marks from existing data
   useEffect(() => {
-    if (existingMarks?.data?.marks) {
+    if ((existingMarks as any)?.data?.marks) {
       const marksMap: Record<string, number> = {};
-      existingMarks.data.marks.forEach((mark: any) => {
+      (existingMarks as any).data.marks.forEach((mark: any) => {
         const studentId = typeof mark.studentId === 'object' ? mark.studentId._id : mark.studentId;
         marksMap[studentId] = mark.marksObtained;
       });
@@ -350,7 +351,7 @@ function EnterMarksModal({
     },
   });
 
-  const students: Student[] = studentsData?.data || [];
+  const students: Student[] = (studentsData as any)?.data || [];
 
   const handleSave = () => {
     const marksArray = Object.entries(marks).map(([studentId, marksObtained]) => ({
@@ -430,7 +431,7 @@ function ResultsModal({
     enabled: isOpen,
   });
 
-  const results = data?.data;
+  const results = (data as any)?.data;
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={`Results - ${test.name}`} size="lg">

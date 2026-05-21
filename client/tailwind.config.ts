@@ -10,29 +10,55 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Light mode
+        // Surface Hierarchy
         background: {
-          DEFAULT: '#f8fafc',
+          DEFAULT: '#f9f9f9',
           secondary: '#ffffff',
+          section: '#f3f3f3',
         },
         foreground: {
-          DEFAULT: '#1e293b',
-          secondary: '#64748b',
+          DEFAULT: '#1a1c1c',
+          secondary: '#424654',
+          muted: '#737785',
         },
-        // Premium warm color palette
+        // Scholar Metric Blue Palette
         accent: {
-          primary: '#B07050',      // Warm Brown
-          secondary: '#F0C8A0',    // Soft Peach
+          primary: '#0056d2',
+          secondary: '#b2c5ff',
+          dim: '#0040a1',
         },
-        primary: '#B07050',        // Warm Brown
-        secondary: '#F0C8A0',      // Soft Peach
-        tertiary: '#D0D0D0',       // Light Grey
+        primary: {
+          DEFAULT: '#0040a1',
+          light: '#b2c5ff',
+          dim: '#0040a1',
+          container: '#0056d2',
+        },
+        secondary: {
+          DEFAULT: '#4a5d8e',
+          container: '#b3c5fd',
+        },
+        tertiary: {
+          DEFAULT: '#822800',
+          container: '#a93802',
+        },
+        surface: {
+          DEFAULT: '#f9f9f9',
+          dim: '#dadada',
+          bright: '#f9f9f9',
+          container: '#eeeeee',
+          'container-high': '#e8e8e8',
+          'container-highest': '#e2e2e2',
+          'container-low': '#f3f3f3',
+          'container-lowest': '#ffffff',
+          variant: '#e2e2e2',
+        },
         success: '#10b981',
         warning: '#f59e0b',
-        error: '#ef4444',
-        // Dark mode color variants
-        'dark-primary': '#8B5A3C',
-        'dark-secondary': '#D9A784',
+        error: '#ba1a1a',
+        outline: {
+          DEFAULT: '#737785',
+          variant: '#c3c6d6',
+        },
       },
       borderRadius: {
         'xl': '12px',
@@ -40,23 +66,30 @@ const config: Config = {
         '3xl': '20px',
       },
       boxShadow: {
-        'glass': '0 8px 32px rgba(0, 0, 0, 0.1)',
+        'glass': '0 8px 32px rgba(26, 28, 28, 0.06)',
         'glass-dark': '0 8px 32px rgba(0, 0, 0, 0.3)',
-        'card': '0 4px 20px rgba(0, 0, 0, 0.05)',
-        'card-hover': '0 8px 30px rgba(0, 0, 0, 0.1)',
+        'card': '0 1px 3px rgba(26, 28, 28, 0.06)',
+        'card-hover': '0 8px 24px rgba(0, 86, 210, 0.1)',
+        'ambient': '0 32px 64px rgba(26, 28, 28, 0.06)',
+        'float': '0 24px 48px rgba(0, 0, 0, 0.12)',
       },
       backdropBlur: {
-        'glass': '12px',
+        'glass': '20px',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['Geist Mono', 'monospace'],
+      },
+      letterSpacing: {
+        'headline': '-0.02em',
+        'label': '0.05em',
       },
       animation: {
         'fade-in': 'fadeIn 0.3s ease-out',
         'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
         'scale-in': 'scaleIn 0.2s ease-out',
         'pulse-subtle': 'pulseSubtle 2s infinite',
+        'shimmer': 'shimmer 2s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -74,6 +107,10 @@ const config: Config = {
         pulseSubtle: {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.8' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
         },
       },
     },

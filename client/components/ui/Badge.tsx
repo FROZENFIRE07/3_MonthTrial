@@ -9,17 +9,17 @@ const badgeVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-gray-100 text-gray-700 dark:bg-gray-950 dark:text-gray-300',
+          'bg-[#f3f3f3] text-[#424654] dark:bg-[#2a2a2c] dark:text-[#a0a0a5]',
         primary:
-          'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+          'bg-[#0056d2]/10 text-[#0040a1] dark:bg-[#b2c5ff]/15 dark:text-[#b2c5ff]',
         success:
-          'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
+          'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-400',
         warning:
-          'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+          'bg-amber-100 text-amber-700 dark:bg-amber-900/20 dark:text-amber-400',
         danger:
-          'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400',
+          'bg-red-100 text-red-700 dark:bg-red-900/20 dark:text-red-400',
         purple:
-          'bg-gray-100 text-gray-700 dark:bg-orange-900/30 dark:text-orange-400',
+          'bg-[#822800]/10 text-[#822800] dark:bg-[#ffb59b]/10 dark:text-[#ffb59b]',
       },
     },
     defaultVariants: {

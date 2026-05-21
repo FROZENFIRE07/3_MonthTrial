@@ -60,12 +60,12 @@ export default function AnalyticsPage() {
       }),
   });
 
-  const batches = batchesData?.data || [];
-  const tests = testsData?.data || [];
-  const attendanceTrend = trendData?.data || [];
-  const marksDistribution = distributionData?.data || [];
-  const subjectPerformance = subjectData?.data || [];
-  const stats = statsData?.data?.overall || { total: 0, present: 0, percentage: 0 };
+  const batches = (batchesData as any)?.data || [];
+  const tests = (testsData as any)?.data || [];
+  const attendanceTrend = (trendData as any)?.data || [];
+  const marksDistribution = (distributionData as any)?.data || [];
+  const subjectPerformance = (subjectData as any)?.data || [];
+  const stats = (statsData as any)?.data?.overall || { total: 0, present: 0, percentage: 0 };
 
   const batchOptions = [
     { value: '', label: 'All Batches' },
@@ -100,10 +100,10 @@ export default function AnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
             Analytics
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             Deep insights into performance and attendance
           </p>
         </div>
@@ -172,7 +172,7 @@ export default function AnalyticsPage() {
               color={CHART_COLORS.primary}
             />
           ) : (
-            <div className="h-[300px] flex items-center justify-center text-gray-400">
+            <div className="h-[300px] flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
               No data available
             </div>
           )}
@@ -201,7 +201,7 @@ export default function AnalyticsPage() {
               ]}
             />
           ) : (
-            <div className="h-[300px] flex items-center justify-center text-gray-400">
+            <div className="h-[300px] flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
               No data available
             </div>
           )}
@@ -212,10 +212,10 @@ export default function AnalyticsPage() {
       <Card>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
               Marks Distribution
             </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               Select a test to see distribution
             </p>
           </div>
@@ -240,12 +240,12 @@ export default function AnalyticsPage() {
               height={250}
             />
           ) : (
-            <div className="h-[250px] flex items-center justify-center text-gray-400">
+            <div className="h-[250px] flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
               No marks data for this test
             </div>
           )
         ) : (
-          <div className="h-[250px] flex items-center justify-center text-gray-400">
+          <div className="h-[250px] flex items-center justify-center" style={{ color: 'var(--text-muted)' }}>
             Select a test to view marks distribution
           </div>
         )}
@@ -254,23 +254,23 @@ export default function AnalyticsPage() {
       {/* Subject Performance Table */}
       {subjectPerformance.length > 0 && (
         <Card>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+          <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
             Subject Performance Details
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200 dark:border-gray-800">
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-500">
+                <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
+                  <th className="text-left py-3 px-4 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
                     Subject
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-500">
+                  <th className="text-left py-3 px-4 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
                     Average
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-500">
+                  <th className="text-left py-3 px-4 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
                     Tests Count
                   </th>
-                  <th className="text-left py-3 px-4 text-sm font-medium text-gray-500">
+                  <th className="text-left py-3 px-4 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
                     Performance
                   </th>
                 </tr>
@@ -279,9 +279,9 @@ export default function AnalyticsPage() {
                 {subjectPerformance.map((subject: any) => (
                   <tr
                     key={subject.subject}
-                    className="border-b border-gray-100 dark:border-gray-900"
+                    style={{ borderBottom: '1px solid var(--outline-variant)' }}
                   >
-                    <td className="py-3 px-4 font-medium text-gray-900 dark:text-white">
+                    <td className="py-3 px-4 font-medium" style={{ color: 'var(--text-primary)' }}>
                       {subject.subject}
                     </td>
                     <td className="py-3 px-4">
@@ -299,17 +299,17 @@ export default function AnalyticsPage() {
                         {subject.average}%
                       </Badge>
                     </td>
-                    <td className="py-3 px-4 text-gray-600 dark:text-gray-400">
+                    <td className="py-3 px-4" style={{ color: 'var(--text-secondary)' }}>
                       {subject.testsCount} tests
                     </td>
                     <td className="py-3 px-4">
-                      <div className="w-32 h-2 bg-gray-200 dark:bg-gray-900 rounded-full overflow-hidden">
+                      <div className="w-32 h-2 rounded-full overflow-hidden" style={{ background: 'var(--bg-section)' }}>
                         <div
                           className={`h-full rounded-full ${
                             subject.average >= 80
-                              ? 'bg-green-500'
+                              ? 'bg-emerald-500'
                               : subject.average >= 60
-                              ? 'bg-amber-700'
+                              ? 'bg-[#0056D2]'
                               : subject.average >= 40
                               ? 'bg-amber-500'
                               : 'bg-red-500'

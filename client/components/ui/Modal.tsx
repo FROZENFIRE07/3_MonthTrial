@@ -67,19 +67,29 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              'relative w-full bg-white dark:bg-black rounded-2xl shadow-2xl',
+              'relative w-full rounded-2xl',
               sizes[size]
             )}
+            style={{
+              background: 'var(--bg-content)',
+              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.2)',
+            }}
           >
             {/* Header */}
             {title && (
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-800">
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+              <div
+                className="flex items-center justify-between px-6 py-4"
+                style={{ borderBottom: '1px solid var(--border-color)' }}
+              >
+                <h2 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
                   {title}
                 </h2>
                 <button
                   onClick={onClose}
-                  className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-900 transition-colors"
+                  className="p-2 rounded-lg transition-colors"
+                  style={{ color: 'var(--text-muted)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-section)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                 >
                   <X className="w-5 h-5" />
                 </button>

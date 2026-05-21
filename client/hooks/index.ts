@@ -1,2 +1,3 @@
 export { useAuth, useAuthStore } from './useAuth';
-export { useTheme, useThemeStore } from './useTheme';
+export { useThemeStore } from './useTheme';
+export { useKeyboardShortcuts } from './useKeyboardShortcuts';

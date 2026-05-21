@@ -31,7 +31,7 @@ export function Select({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+        <label className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
           {label}
         </label>
       )}
@@ -40,16 +40,22 @@ export function Select({
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
         className={cn(
-          'w-full px-4 py-3 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-gray-800',
-          'text-gray-900 dark:text-gray-100',
-          'focus:outline-none focus:ring-2 focus:ring-amber-700 focus:border-transparent',
+          'w-full px-4 py-3 pr-10 rounded-xl text-sm',
+          'focus:outline-none focus:ring-2 focus:ring-[#0056D2]/30 focus:border-transparent',
           'transition-all duration-300 appearance-none cursor-pointer',
-          'bg-[url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%236b7280\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")]',
-          'bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat',
           disabled && 'opacity-50 cursor-not-allowed',
-          error && 'border-red-500 focus:ring-red-500',
+          error && 'border-red-500 focus:ring-red-500/30',
           className
         )}
+        style={{
+          background: 'var(--bg-section)',
+          color: 'var(--text-primary)',
+          border: `1px solid ${error ? '#DC2626' : 'var(--border-color)'}`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: 'right 0.75rem center',
+          backgroundSize: '1rem',
+        }}
       >
         <option value="" disabled>
           {placeholder}

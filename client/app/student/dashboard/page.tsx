@@ -34,7 +34,7 @@ export default function StudentDashboard() {
     );
   }
 
-  const performance = performanceData?.data || {
+  const performance = (performanceData as any)?.data || {
     attendance: { total: 0, present: 0, percentage: 0 },
     marks: [],
     subjectPerformance: [],
@@ -72,10 +72,10 @@ export default function StudentDashboard() {
     <div className="space-y-6">
       {/* Welcome Message */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
           Welcome back, {user?.name?.split(' ')[0]}!
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1">
+        <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Here's your performance summary
         </p>
       </div>
@@ -86,14 +86,14 @@ export default function StudentDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <Card className="p-4 border-l-4 border-l-green-500">
+          <Card className="p-4 border-l-4 border-l-emerald-500">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-green-100 dark:bg-green-900/20">
-                <CalendarCheck className="w-5 h-5 text-green-500" />
+              <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/15">
+                <CalendarCheck className="w-5 h-5 text-emerald-500" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Attendance</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Attendance</p>
+                <p className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
                   {performance.attendance.percentage}%
                 </p>
               </div>
@@ -106,14 +106,14 @@ export default function StudentDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card className="p-4 border-l-4 border-l-amber-700">
+          <Card className="p-4 border-l-4 border-l-[#0056D2]">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-amber-100 dark:bg-amber-900/20">
-                <TrendingUp className="w-5 h-5 text-amber-700" />
+              <div className="p-2 rounded-xl bg-[#0056D2]/8 dark:bg-[#3B82F6]/10">
+                <TrendingUp className="w-5 h-5 text-[#0056D2] dark:text-[#3B82F6]" />
               </div>
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Average</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Average</p>
+                <p className="text-2xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
                   {overallAverage}%
                 </p>
               </div>
@@ -168,10 +168,10 @@ export default function StudentDashboard() {
       {/* Recent Tests */}
       <Card>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h3 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
             Recent Tests
           </h3>
-          <BookOpen className="w-5 h-5 text-gray-400" />
+          <BookOpen className="w-5 h-5" style={{ color: 'var(--text-muted)' }} />
         </div>
 
         {latestMarks.length > 0 ? (
@@ -185,18 +185,19 @@ export default function StudentDashboard() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  className="flex items-center justify-between p-3 rounded-xl bg-orange-50 dark:bg-amber-900/30"
+                  className="flex items-center justify-between p-3 rounded-xl"
+                  style={{ background: 'var(--bg-section)' }}
                 >
                   <div>
-                    <p className="font-medium text-gray-900 dark:text-white">
+                    <p className="font-medium text-sm" style={{ color: 'var(--text-primary)' }}>
                       {test.name}
                     </p>
-                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                    <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                       {test.subject} • {formatDate(test.date)}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-gray-900 dark:text-white">
+                    <p className="font-bold text-sm" style={{ color: 'var(--text-primary)' }}>
                       {mark.marksObtained}/{test.totalMarks}
                     </p>
                     <Badge
@@ -218,7 +219,7 @@ export default function StudentDashboard() {
             })}
           </div>
         ) : (
-          <p className="text-center py-8 text-gray-400">No test results yet</p>
+          <p className="text-center py-8" style={{ color: 'var(--text-muted)' }}>No test results yet</p>
         )}
       </Card>
     </div>

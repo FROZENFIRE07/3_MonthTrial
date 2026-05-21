@@ -2,41 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @layer base {
   :root {
-    --bg-primary: #F8F9FB;
-    --bg-secondary: #FFFFFF;
-    --bg-glass: rgba(255, 255, 255, 0.7);
-    --bg-glass-border: rgba(229, 231, 235, 0.8);
-    --text-primary: #111827;
-    --text-secondary: #6B7280;
-    --accent-primary: #B07050;
-    --accent-secondary: #F59E0B;
-    --accent-gradient: linear-gradient(135deg, #B07050 0%, #F59E0B 100%);
+    /* Surface Hierarchy — Scholar Metric */
+    --bg-primary: #f9f9f9;
+    --bg-secondary: #ffffff;
+    --bg-section: #f3f3f3;
+    --bg-content: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.8);
+    --bg-glass-border: rgba(0, 86, 210, 0.12);
+    --text-primary: #1a1c1c;
+    --text-secondary: #424654;
+    --text-muted: #737785;
+
+    /* Scholar Metric Blue Palette */
+    --accent-primary: #0056d2;
+    --accent-secondary: #b2c5ff;
+    --accent-gradient: linear-gradient(135deg, #0040a1 0%, #0056d2 100%);
+    --accent-dim: #0040a1;
+
+    /* Semantic */
     --success: #10b981;
     --warning: #f59e0b;
-    --error: #ef4444;
-    --shadow-color: rgba(0, 0, 0, 0.05);
-    --border-color: #E5E7EB;
+    --error: #ba1a1a;
+    --info: #0056d2;
+
+    /* Tertiary (Burnt Orange / Terracotta) */
+    --tertiary: #822800;
+    --tertiary-container: #a93802;
+
+    /* Misc */
+    --shadow-color: rgba(26, 28, 28, 0.06);
+    --border-color: rgba(195, 198, 214, 0.3);
+    --outline-variant: rgba(195, 198, 214, 0.15);
   }
 
   .dark {
-    --bg-primary: #000000;
-    --bg-secondary: #1a1410;
-    --bg-glass: rgba(26, 20, 16, 0.8);
-    --bg-glass-border: rgba(217, 167, 132, 0.2);
-    --text-primary: #ffffff;
-    --text-secondary: #D0D0D0;
-    --accent-primary: #D9A784;
-    --accent-secondary: #C9915F;
-    --accent-gradient: linear-gradient(135deg, #D9A784 0%, #C9915F 100%);
-    --success: #10b981;
-    --warning: #f59e0b;
-    --error: #ef4444;
-    --shadow-color: rgba(0, 0, 0, 0.5);
-    --border-color: #503C32;
+    --bg-primary: #131315;
+    --bg-secondary: #1c1b1d;
+    --bg-section: #201f22;
+    --bg-content: #2a2a2c;
+    --bg-glass: rgba(28, 27, 29, 0.85);
+    --bg-glass-border: rgba(178, 197, 255, 0.15);
+    --text-primary: #e5e1e4;
+    --text-secondary: #a0a0a5;
+    --text-muted: #6b6b70;
+    --accent-primary: #b2c5ff;
+    --accent-secondary: #0040a1;
+    --accent-gradient: linear-gradient(135deg, #b2c5ff 0%, #0056d2 100%);
+    --accent-dim: #adc6ff;
+    --success: #34d399;
+    --warning: #fbbf24;
+    --error: #ffdad6;
+    --info: #b2c5ff;
+    --tertiary: #ffb59b;
+    --tertiary-container: #812800;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --border-color: rgba(66, 71, 84, 0.5);
+    --outline-variant: rgba(66, 71, 84, 0.2);
   }
 
   * {
@@ -49,46 +74,56 @@
     color: var(--text-primary);
     font-family: 'Inter', system-ui, sans-serif;
   }
+
+  /* No pure black text — use charcoal */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+  }
 }
 
 @layer components {
-  /* Glassmorphism Card */
+  /* ==========================================
+     GLASSMORPHISM — "Scholar Metric" Glass
+     ========================================== */
   .glass-card {
     background: var(--bg-glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--bg-glass-border);
-    border-radius: 16px;
+    border-radius: 12px;
     box-shadow: 0 8px 32px var(--shadow-color);
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .glass-card:hover {
-    box-shadow: 0 12px 40px var(--shadow-color);
+    box-shadow: 0 16px 48px var(--shadow-color);
     transform: translateY(-2px);
   }
 
-  /* Premium Card */
+  /* ==========================================
+     PREMIUM CARD — No "Line" / Tonal Layer
+     ========================================== */
   .premium-card {
-    background: var(--bg-secondary);
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    border: 1px solid var(--border-color);
+    background: var(--bg-content);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px var(--shadow-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
   }
 
   .dark .premium-card {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--bg-glass-border);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    background-color: var(--bg-content);
   }
 
   .premium-card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow-color);
+    transform: translateY(-1px);
   }
 
-  /* Gradient Text */
+  /* ==========================================
+     GRADIENT TEXT — Scholar Blue Signature
+     ========================================== */
   .gradient-text {
     background: var(--accent-gradient);
     -webkit-background-clip: text;
@@ -96,47 +131,57 @@
     background-clip: text;
   }
 
-  /* Gradient Button */
+  /* ==========================================
+     GRADIENT BUTTON — Primary CTA
+     ========================================== */
   .btn-gradient {
     background: var(--accent-gradient);
     color: white;
     border: none;
     border-radius: 12px;
     padding: 10px 20px;
-    font-weight: 500;
-    transition: all 0.3s ease;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
+    letter-spacing: -0.01em;
   }
 
   .btn-gradient:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(176, 112, 80, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 86, 210, 0.35);
   }
 
   .btn-gradient:active {
     transform: translateY(0);
   }
 
-  /* Input Styles */
+  /* ==========================================
+     INPUT — "Soft Underline" Approach
+     ========================================== */
   .input-premium {
-    background: var(--bg-glass);
-    border: 1px solid var(--bg-glass-border);
-    border-radius: 12px;
+    background: var(--bg-section);
+    border: 1px solid transparent;
+    border-bottom: 2px solid var(--border-color);
+    border-radius: 8px;
     padding: 12px 16px;
     color: var(--text-primary);
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     outline: none;
+    font-size: 0.875rem;
   }
 
   .input-premium:focus {
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px rgba(176, 112, 80, 0.1);
+    border-bottom-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.08);
+    background: var(--bg-content);
   }
 
-  /* Scrollbar */
+  /* ==========================================
+     SCROLLBAR
+     ========================================== */
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
 
   ::-webkit-scrollbar-track {
@@ -144,40 +189,133 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--text-secondary);
-    border-radius: 4px;
-    opacity: 0.5;
+    background: var(--text-muted);
+    border-radius: 3px;
+    opacity: 0.4;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    opacity: 0.8;
+    opacity: 0.7;
   }
 
-  /* Animations */
+  /* ==========================================
+     ANIMATIONS
+     ========================================== */
   .animate-in {
     animation: fadeIn 0.3s ease-out, slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Stats Card Accent Colors */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ==========================================
+     STATS CARD ACCENT — "Intent Stripe"
+     ========================================== */
   .stat-accent-blue {
-    border-left: 4px solid #B07050;
+    border-left: 4px solid var(--accent-primary);
   }
 
   .stat-accent-green {
-    border-left: 4px solid #10b981;
+    border-left: 4px solid var(--success);
   }
 
   .stat-accent-yellow {
-    border-left: 4px solid #f59e0b;
+    border-left: 4px solid var(--warning);
   }
 
   .stat-accent-purple {
-    border-left: 4px solid #F0C8A0;
+    border-left: 4px solid var(--tertiary);
+  }
+
+  /* ==========================================
+     SURFACE UTILITIES
+     ========================================== */
+  .surface-section {
+    background: var(--bg-section);
+  }
+
+  .surface-content {
+    background: var(--bg-content);
+  }
+
+  .surface-primary {
+    background: var(--bg-primary);
+  }
+
+  /* ==========================================
+     KEYBOARD SHORTCUT BADGE
+     ========================================== */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    font-size: 0.6875rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+    line-height: 1;
+    border-radius: 4px;
+    background: var(--bg-section);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 0 var(--border-color);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  .dark .kbd {
+    background: var(--bg-content);
+    border-color: var(--border-color);
+  }
+
+  /* ==========================================
+     COMMAND PALETTE OVERLAY
+     ========================================== */
+  .cmd-palette-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 20vh;
+  }
+
+  .cmd-palette {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-content);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    border: 1px solid var(--bg-glass-border);
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

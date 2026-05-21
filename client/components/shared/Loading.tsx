@@ -17,12 +17,18 @@ export function LoadingSpinner({ size = 'md', className }: LoadingSpinnerProps) 
   return (
     <div
       className={cn(
-        'animate-spin rounded-full border-2 border-gray-200 border-t-amber-700',
+        'animate-spin rounded-full border-2 border-t-[#0056D2] dark:border-t-[#3B82F6]',
         sizes[size],
         className
       )}
+      style={{ borderColor: 'var(--border-color)', borderTopColor: undefined }}
     />
   );
+}
+
+// Standalone exported alias
+export function Loading({ size = 'md', className }: LoadingSpinnerProps) {
+  return <LoadingSpinner size={size} className={className} />;
 }
 
 interface LoadingScreenProps {
@@ -31,9 +37,14 @@ interface LoadingScreenProps {
 
 export function LoadingScreen({ message = 'Loading...' }: LoadingScreenProps) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+    <div
+      className="min-h-screen flex flex-col items-center justify-center gap-4"
+      style={{ background: 'var(--bg-primary)' }}
+    >
       <LoadingSpinner size="lg" />
-      <p className="text-gray-500 dark:text-gray-400 animate-pulse">{message}</p>
+      <p className="animate-pulse text-sm" style={{ color: 'var(--text-muted)' }}>
+        {message}
+      </p>
     </div>
   );
 }

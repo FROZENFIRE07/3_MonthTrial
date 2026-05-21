@@ -1,3 +1,5 @@
+import { getMockResponse } from './mockData';
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 type RequestMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
@@ -6,6 +8,25 @@ interface RequestOptions {
   method?: RequestMethod;
   body?: unknown;
   headers?: Record<string, string>;
+}
+
+// Global demo mode flag
+let _demoMode = false;
+
+export function isDemoMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  return _demoMode || localStorage.getItem('demo-mode') === 'true';
+}
+
+export function setDemoMode(enabled: boolean): void {
+  _demoMode = enabled;
+  if (typeof window !== 'undefined') {
+    if (enabled) {
+      localStorage.setItem('demo-mode', 'true');
+    } else {
+      localStorage.removeItem('demo-mode');
+    }
+  }
 }
 
 class ApiClient {
@@ -22,6 +43,12 @@ class ApiClient {
 
   private async request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
     const { method = 'GET', body, headers = {} } = options;
+
+    // If in demo mode, return mock data immediately
+    if (isDemoMode()) {
+      await new Promise((r) => setTimeout(r, 150 + Math.random() * 300)); // simulate latency
+      return getMockResponse(endpoint, method, body) as T;
+    }
 
     const token = this.getAuthToken();
     const defaultHeaders: Record<string, string> = {
@@ -41,7 +68,16 @@ class ApiClient {
       config.body = JSON.stringify(body);
     }
 
-    const response = await fetch(`${this.baseUrl}${endpoint}`, config);
+    let response: Response;
+    try {
+      response = await fetch(`${this.baseUrl}${endpoint}`, config);
+    } catch (err) {
+      // Network error — server is unreachable, enable demo mode fallback
+      console.warn('[CoachPro] Backend unreachable, switching to demo mode');
+      setDemoMode(true);
+      return getMockResponse(endpoint, method, body) as T;
+    }
+
     const data = await response.json();
 
     if (!response.ok) {

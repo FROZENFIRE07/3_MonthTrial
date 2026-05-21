@@ -27,7 +27,7 @@ export default function StudentPerformance() {
     );
   }
 
-  const performance = performanceData?.data || {
+  const performance = (performanceData as any)?.data || {
     marks: [],
     subjectPerformance: [],
   };

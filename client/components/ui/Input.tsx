@@ -14,27 +14,30 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="space-y-1.5">
         {label && (
-          <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
+          <label className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>
             {label}
           </label>
         )}
         <div className="relative">
           {icon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }}>
               {icon}
             </div>
           )}
           <input
             type={type}
             className={cn(
-              'w-full px-4 py-3 rounded-xl bg-white dark:bg-black border border-gray-200 dark:border-gray-800',
-              'text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500',
-              'focus:outline-none focus:ring-2 focus:ring-amber-700 focus:border-transparent',
-              'transition-all duration-300',
+              'w-full px-4 py-3 rounded-xl text-sm transition-all duration-300',
+              'focus:outline-none focus:ring-2 focus:ring-[#0056d2]/30 focus:border-transparent',
               icon && 'pl-10',
-              error && 'border-red-500 focus:ring-red-500',
+              error && 'border-red-500 focus:ring-red-500/30',
               className
             )}
+            style={{
+              background: 'var(--bg-section)',
+              color: 'var(--text-primary)',
+              border: `1px solid ${error ? '#ef4444' : 'var(--border-color)'}`,
+            }}
             ref={ref}
             {...props}
           />

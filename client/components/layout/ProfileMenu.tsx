@@ -35,23 +35,23 @@ export function ProfileMenu() {
     <div ref={menuRef} className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-3 p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-900 transition-colors"
+        className="flex items-center gap-3 p-2 rounded-xl transition-colors"
+        style={{ background: isOpen ? 'var(--bg-section)' : 'transparent' }}
       >
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-700 to-orange-500 flex items-center justify-center text-white font-semibold text-sm">
+        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#0040a1] to-[#0056d2] flex items-center justify-center text-white font-semibold text-sm shadow-sm">
           {getInitials(user.name)}
         </div>
         <div className="hidden md:block text-left">
-          <p className="text-sm font-medium text-gray-900 dark:text-white">
+          <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
             {user.name}
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">
+          <p className="text-xs capitalize" style={{ color: 'var(--text-muted)' }}>
             {user.role}
           </p>
         </div>
         <ChevronDown
-          className={`w-4 h-4 text-gray-400 transition-transform ${
-            isOpen ? 'rotate-180' : ''
-          }`}
+          className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          style={{ color: 'var(--text-muted)' }}
         />
       </button>
 
@@ -62,38 +62,75 @@ export function ProfileMenu() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="absolute right-0 mt-2 w-56 rounded-xl bg-white dark:bg-black shadow-lg border border-gray-200 dark:border-gray-800 overflow-hidden z-50"
+            className="absolute right-0 mt-2 w-56 rounded-xl overflow-hidden z-50"
+            style={{
+              background: 'var(--bg-content)',
+              boxShadow: '0 24px 48px rgba(0, 0, 0, 0.12)',
+              border: '1px solid var(--bg-glass-border)',
+            }}
           >
-            <div className="p-4 border-b border-gray-100 dark:border-gray-800">
-              <p className="text-sm font-medium text-gray-900 dark:text-white">
+            <div className="p-4" style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
                 {user.name}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
+              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 {user.email}
               </p>
             </div>
 
             <div className="p-2">
               <button
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg transition-colors"
-                onClick={() => setIsOpen(false)}
+                className="w-full flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-all"
+                style={{ color: 'var(--text-secondary)' }}
+                onClick={() => {
+                  setIsOpen(false);
+                  router.push(`/${user.role}/profile`);
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'var(--bg-section)';
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  (e.currentTarget.querySelector('.menu-label') as HTMLElement).style.textDecoration = 'underline';
+                  (e.currentTarget.querySelector('.menu-label') as HTMLElement).style.textUnderlineOffset = '3px';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.color = 'var(--text-secondary)';
+                  (e.currentTarget.querySelector('.menu-label') as HTMLElement).style.textDecoration = 'none';
+                }}
               >
                 <User className="w-4 h-4" />
-                Profile
+                <span className="menu-label">Profile</span>
               </button>
               <button
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 rounded-lg transition-colors"
-                onClick={() => setIsOpen(false)}
+                className="w-full flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-all"
+                style={{ color: 'var(--text-secondary)' }}
+                onClick={() => {
+                  setIsOpen(false);
+                  router.push(`/${user.role}/settings`);
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'var(--bg-section)';
+                  e.currentTarget.style.color = 'var(--text-primary)';
+                  (e.currentTarget.querySelector('.menu-label') as HTMLElement).style.textDecoration = 'underline';
+                  (e.currentTarget.querySelector('.menu-label') as HTMLElement).style.textUnderlineOffset = '3px';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                  e.currentTarget.style.color = 'var(--text-secondary)';
+                  (e.currentTarget.querySelector('.menu-label') as HTMLElement).style.textDecoration = 'none';
+                }}
               >
                 <Settings className="w-4 h-4" />
-                Settings
+                <span className="menu-label">Settings</span>
               </button>
             </div>
 
-            <div className="p-2 border-t border-gray-100 dark:border-gray-800">
+            <div className="p-2" style={{ borderTop: '1px solid var(--border-color)' }}>
               <button
                 onClick={handleLogout}
-                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-red-500 rounded-lg transition-colors"
+                onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(239, 68, 68, 0.06)')}
+                onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
               >
                 <LogOut className="w-4 h-4" />
                 Logout
